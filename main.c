@@ -38,6 +38,9 @@ int main(void){
 	bool ok = print(closed, "Nobody should see this\n") && thing_close(closed);
 	ok = ok && print(mything, "This is a console, as a thing\n");
 	ok = ok && thing_write_b(mything, "(at a place)", 12, (size_2d){ 60, 20 });
+	__libc_set_default_output(mything);
+	printf("And this is from printf\n");
+	__libc_set_default_output(NULL);
 	printf("TESTTHING: %s\n", ok ? "has written to its thing" : "couldn't write to its thing");
 	for(unsigned i = 0; ok && thread_sleep(TURN); i++){
 		char text[64];
